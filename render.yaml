@@ -1,0 +1,22 @@
+# One-click deploy on Render (https://render.com). Free web services sleep when idle
+# and have no persistent disk, so the SQLite data resets on redeploy. Add a disk
+# (paid) and point DATABASE_PATH at it to keep data.
+services:
+  - type: web
+    name: tonesync
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DEMO_MODE
+        value: "true"
+      - key: DATABASE_PATH
+        value: /tmp/tonesync.db

@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-ink: #12141c;
+  --color-band: #151a33;
+  --color-brand: #3557f0;
+  --color-brand-deep: #1f3fd1;
+}
+
+html, body, #root { height: 100%; }
+body { @apply bg-slate-100 text-slate-900 antialiased dark:bg-[#0b0d14] dark:text-slate-100; }
+
+:focus-visible { outline: 3px solid #8fa2ff; outline-offset: 2px; }
+
+/* Thin colour accent on tagged bubbles. Colour is never the only signal. */
+.bubble-tagged-them { border-left: 5px solid var(--tone); }
+.bubble-tagged-me { border-right: 5px solid var(--tone); }
+.tone-pill {
+  background: color-mix(in srgb, var(--tone) 20%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tone) 70%, transparent);
+}
+.tone-chip[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--tone) 22%, transparent);
+  border-color: var(--tone);
+}
+.scrollbar-none { scrollbar-width: none; }
